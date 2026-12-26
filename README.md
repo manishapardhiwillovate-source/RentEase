@@ -143,3 +143,8 @@ The application uses JWT-based authentication and password hashing for user auth
 ---
 
 ⭐ If you like this project, feel free to explore the repository!
+## 📸 Project Screenshots
+
+### Home Page
+
+![RentEase Home Page](home.png)

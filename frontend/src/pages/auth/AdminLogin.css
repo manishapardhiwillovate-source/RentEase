@@ -1,0 +1,54 @@
+
+.admin-login-page {
+  background: linear-gradient(135deg, #e0e7ff, #f1f5f9);
+}
+
+.admin-login-container {
+  border: 1px solid #e2e8f0;
+}
+
+.admin-login-left {
+  background: linear-gradient(145deg, #111827, #1e3a8a);
+}
+
+.admin-login-left h1 {
+  color: #bfdbfe;
+}
+
+.admin-login-left h2 {
+  color: white;
+}
+
+.admin-login-right {
+  background: #ffffff;
+}
+
+.admin-login-right h2 {
+  color: #172554;
+}
+
+.admin-login-btn {
+  background: #172554;
+}
+
+.admin-login-btn:hover {
+  background: #1e40af;
+}
+
+.admin-login-right .login-form-group input:focus {
+  border-color: #1e40af;
+}
+
+.admin-login-right .back-home-link {
+  color: #1e40af;
+}
+
+@media (max-width: 768px) {
+  .admin-login-left {
+    padding: 30px;
+  }
+
+  .admin-login-right {
+    padding: 35px 25px;
+  }
+}

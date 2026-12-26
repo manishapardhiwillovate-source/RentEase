@@ -148,3 +148,6 @@ The application uses JWT-based authentication and password hashing for user auth
 ### Home Page
 
 ![RentEase Home Page](home.png)
+### Customer Dashboard
+
+![Customer Dashboard](customer-dashboard.png)

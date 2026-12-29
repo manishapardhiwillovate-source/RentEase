@@ -93,7 +93,8 @@ builder.Services.AddCors(options =>
 var app = builder.Build();
 
 // Swagger configuration
-
+app.UseSwagger();
+app.UseSwaggerUI();
 
 app.UseHttpsRedirection();
 

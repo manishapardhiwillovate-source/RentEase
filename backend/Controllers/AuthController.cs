@@ -65,38 +65,56 @@ await _context.SaveChangesAsync();
                 email = user.Email
             });
         }
+
+
 [HttpPost("login")]
 public async Task<IActionResult> Login(LoginRequest request)
 {
+    if (string.IsNullOrWhiteSpace(request.Email) ||
+        string.IsNullOrWhiteSpace(request.Password))
+    {
+        return BadRequest(new
+        {
+            message = "Email and password are required."
+        });
+    }
+
     var email = request.Email.Trim().ToLowerInvariant();
 
-   var user = await _context.Users
-    .FirstOrDefaultAsync(u => u.Email == request.Email.ToLower());
+    var user = await _context.Users
+        .FirstOrDefaultAsync(u => u.Email == email);
 
-if (user == null)
-{
-    return Unauthorized(new { message = "Invalid email and password" });
-}
+    if (user == null)
+    {
+        return Unauthorized(new
+        {
+            message = "Invalid email and password"
+        });
+    }
 
-bool isPasswordValid = _passwordService.VerifyPassword(
-    request.Password,
-    user.PasswordHash
-);
+    bool isPasswordValid = _passwordService.VerifyPassword(
+        request.Password,
+        user.PasswordHash
+    );
 
-if (!isPasswordValid)
-{
-    return Unauthorized(new { message = "Invalid email and password" });
-}
-     var token = _jwtService.GenerateToken(user);
+    if (!isPasswordValid)
+    {
+        return Unauthorized(new
+        {
+            message = "Invalid email and password"
+        });
+    }
 
-   return Ok(new AuthResponse
-{
-    Id = user.Id,
-    FullName = user.FullName,
-    Email = user.Email,
-    Role = user.Role,
-    Token = token
-});
+    var token = _jwtService.GenerateToken(user);
+
+    return Ok(new AuthResponse
+    {
+        Id = user.Id,
+        FullName = user.FullName,
+        Email = user.Email,
+        Role = user.Role,
+        Token = token
+    });
 }
 }
 }

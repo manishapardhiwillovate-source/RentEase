@@ -69,11 +69,23 @@ builder.Services.AddSwaggerGen(options =>
     options.UseNpgsql(
         builder.Configuration.GetConnectionString("DefaultConnection")
     ));
-    builder.Services.AddCors(options =>
+ var frontendUrl = builder.Configuration["FrontendUrl"];
+
+builder.Services.AddCors(options =>
 {
     options.AddPolicy("AllowReact", policy =>
     {
-        policy.WithOrigins("http://localhost:5173")
+        var origins = new List<string>
+        {
+            "http://localhost:5173"
+        };
+
+        if (!string.IsNullOrWhiteSpace(frontendUrl))
+        {
+            origins.Add(frontendUrl.TrimEnd('/'));
+        }
+
+        policy.WithOrigins(origins.ToArray())
               .AllowAnyHeader()
               .AllowAnyMethod();
     });
@@ -89,10 +101,10 @@ if (app.Environment.IsDevelopment())
 
 app.UseHttpsRedirection();
 
+app.UseCors("AllowReact");
+
 app.UseAuthentication();
 app.UseAuthorization();
-
-app.UseCors("AllowReact");
 
 app.MapControllers();
 
